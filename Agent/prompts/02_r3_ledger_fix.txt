@@ -1,0 +1,9 @@
+只做收尾三件事，做完即可交付。
+
+(1) 账本纠错（ht_statement_ledger action=update）：P1 的证明已写在它自己的 notes 里，把 P1 从 unproved 改为 derived，并补 evidence：analytic 依据 + 三个实例 claim_id（m=4 3f8349dc00c85673、m=6 732a18a813c7d4f4、m=8 46bee00053d721bd）。再新增三条：P2（块总和恒等式 ⇒ |w|=√N/2 ⇒ D1 精确两点律 ±√N、方差 N，derived）；P3（bent 二次型 Walsh 系数 |f̂(S)|=√N，cited Rothaus 1976）；P4（D2 超几何 HT 总量依有限总体 CLT 趋正态，cited Hájek 1960 / Li–Ding 2017，并写清 Lindeberg 条件 max|y|/√(Σy²)→0 的验证，属 derived 部分）。
+
+(2) 用 workspace/template.tex 写 workspace/paper.tex（文件名不带下划线）：摘要（标明哪些 gated、哪些 unproved，末句声明不宣称解决猜想）、问题、构造、命题与证明（P1–P4，正文引用 ledger id）、精确验证表（m=4/6/8）、局限、参考文献。表格数字只能来自上面三个 claim_id 的门禁输出；template.tex 里的示例数字一律视为占位符，不得抄用。
+
+(3) 跑 ht_statement_ledger action=check（必须 ok:true）、verify_overall（审主定理证明的散文）、ht_compile_latex(tex="workspace/paper.tex", out="workspace/paper.pdf")，报告 ok/pages/bytes；编译失败按日志第一处 ! 改 .tex，不要改编译器、不要退回 markdown。
+
+收尾给出：账本 check 结果、四个 claim id、PDF 的 ok/pages、仍未闭合的条目。

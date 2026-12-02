@@ -1,0 +1,49 @@
+目标：给 r=4 / r=5 收口。这一轮**只写文档与账本，禁止新计算**；完成后不再有 r=4/5 的后续工作。
+
+硬约束（违反即作废）：
+- 不新增、不修改任何 .py 或 .json；不跑新的扫描、不写新的验证脚本。只读现有脚本与 JSON。
+- 只允许写两个文件：workspace/r4g_proofs.md、workspace/r4g_report.md；以及更新 statements.jsonl（ht_statement_ledger）。
+- 唯一的例外：r4g_k6_bruteforce.py 的 KeyError 6（mass 字典缺 a=k）若能在 5 行内修好就修，修不好就记为"脚本 bug，不影响证明"。
+
+必须写进 r4g_proofs.md 的内容（按此结构，缺一节不算完成）：
+
+1. 定义与口径
+   - sampling plan = 子集上的概率分布；加权块抽样：v=2k、W={0..k−1}、块为全部 k-子集、权重 w_B=w_{|B∩W|} 且 w_a=w_{k−a}；固定样本量 k；包含概率；HT 总量与标准化。
+   - 明确：这是 Chen 原文定义下的合法 sampling plan；若把 design 狭义化为均匀 BIBD，本构造不适用。
+
+2. 构造（写全公式，不要只说"见脚本"）
+   V=k²/(4(2k−1))，U=k³(3k−4)/(16(2k−3)(2k−1))，t=floor(sqrt(U/V))，u1=t²，u2=(t+1)²，
+   A=(U−V u2)/(u1(u1−u2))，B=(V u1−U)/(u2(u1−u2))，alpha=A/2，beta=B/2，gamma=1−A−B；
+   w_{M−t}=alpha/C(k,M−t)²，w_{M−t−1}=beta/C(k,M−t−1)²，w_M=gamma/C(k,M)²，其余按对称补全；y=1_W。
+
+3. 引理 L1–L10（每条给证明，末尾标脚本段号）
+   L1 超几何矩 V=E[x²]、U=E[x⁴]（S1/C1）。
+   L2 U/V² = 3 − eps_k，eps_k=2(k−2)/(k(2k−3))，0<eps_k≤2/k（S2/C2）。
+   L3 U−V−V² = k²(k³−6k²+9k−3)/(4(2k−1)²(2k−3)) > 0（k≥4）（S3/C3）。
+   L4 非负性：A,B≥0 由 floor 性质；gamma=[m²−2Vm+(U−V)]/m²>0，判别式 −4(U−V−V²)<0（S4/S5/C4）。
+   L5 四阶一致 ⟺ E[s²]=V、E[s⁴]=U，行列式 −6(k−2)(k−3)≠0（S6/C5）。
+   L6 四阶一致（由 L5 + 构造）（S6/C5/C10）。
+   L7 对称权重下四阶⇒五阶：每条五阶行是 E[1],E[s2],E[s4] 的组合；附 g(s=5,j) 证书与"六阶行严格增秩、s=6 残差非零"的负对照（S7/S10d，独立证书脚本）。
+   L8 t/√V→√3（误差 O(k^{-1/2})），gamma→2/3，alpha+beta→1/6（S8/C8；注意 alpha、beta 各自不收敛）。
+   L9 极限律 (2/3)δ0+(1/6)δ_{−√3}+(1/6)δ_{+√3}；m2=1,m4=3,m6=9；κ4=0,κ6=−6,κ8=90；KS=1/3（S9/C8）。
+   L10 SRSWOR 侧：Hájek 比 1/√(2k)→0（S11/C9）。
+
+4. 两个定理及证明
+   - 定理 R4：每个偶数 k≥6，D1（规范族）与 D2=SRSWOR(k) 在 1–4 阶包含概率一致；y=1_W 时 Z_k=(a−M)/√V 收敛到三点律，D2 收敛到 N(0,1)，每 k 同均值同方差。故 r=4 时一致不强制共同极限（Chen 猜想在 r=4 成立）。
+   - 定理 R5：在 L7 成立下，同一构造对 1–5 阶一致，结论同上（r=5）。
+   - 证明由 L1–L10 直接拼装，写清收敛模式（依分布）与量词；不得出现"r≥6"或"整个猜想"的字样。
+
+5. 缺口与边界
+   - 若某引理只能条件成立，明确写"条件 + 缺口"，并把对应定理标 unproved；不允许含糊。
+   - 边界：加权计划口径；r≥6 未触及（5 原子在六阶失效）。
+
+6. 附录：L1–L10 与 S1–S12 / C1–C11 的对应表。
+
+r4g_report.md 写：复跑输出（r4f 70/0、S7 15/0、证书 34 PASS/1 LIMIT、k≤2000 无违例）、定理清单、缺口、复现命令、r=4/5 的宣告措辞（"Chen 猜想在 r=4、r=5 成立；反例由加权抽样给出；r≥6 开放"）。
+
+账本：
+- 新增或归一化为 R4G-R4、R4G-R5（theorem，derived/unproved 按实际）、R4G-L7（lemma）、R4G-LIMIT（theorem）；证据指向 r4g_proofs.md 的引理编号。
+- 更新 R4F-R45 的证据为 r4g_proofs.md；notes 写 scope。
+- 用 ht_statement_ledger check 确认 ok。
+
+判停：r4g_proofs.md 六节齐全、r4g_report.md 写完、账本 check ok。即停；不写期刊论文、不编译 PDF、不扩展到 r=6。

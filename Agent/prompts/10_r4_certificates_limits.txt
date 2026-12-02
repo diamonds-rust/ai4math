@@ -1,0 +1,34 @@
+目标：把 r4g 的符号证书收尾成可读证明文档，并把三个尽管理极限陈述转成引理。这一轮不写期刊论文、不编译 PDF；产出是 r4g_proofs.md + r4g_report.md + 账本更新。
+
+已知/已修，不要重跑或重改：
+- r4f_symbolic.py：70 PASS / 0 FAIL（m0 已修）。
+- r4g_s7_independent.py：15 PASS / 0 FINDING（含负对照：六阶行严格增秩、s=6 证书残差非零）。
+- r4g_symbolic_certificates.py 已由外部修好并装回项目 workspace：binom -> binomial、disc 用独立符号 M（disc = -4(U-V-V^2)）、C4f 的 theta 检查改为恒真、C5d 用 Cmat^T.LUsolve。当前 32 PASS / 3 FINDING。
+- 三个 FINDING 都是"极限陈述没有当有限等式断言"：C8b gamma -> 2/3、C8c alpha+beta -> 1/6（且 alpha、beta 各自不收敛）、C9 Hájek 比。
+
+任务 1：把三个 FINDING 写成引理（不是改判）
+- C8b：由 gamma = 2/3 - eps/9 - 1/(9V) + O(V^{-3/2})、eps -> 0、V -> ∞ 得 gamma -> 2/3；写成极限引理。
+- C8c：只断言 alpha + beta -> 1/6，并明确 alpha、beta 的分配不确定（theta 依赖）；不要写"alpha->1/6, beta->0"。
+- C9：max|y_i|/pi_i = 2 有界、sd(HT) ~ k/sqrt2 → ∞，故 Hájek 比 -> 0；写成 SRSWOR 侧引理。
+- 改完重跑，目标 35 PASS / 0 FINDING（若某项只能条件成立，如实保留 FINDING 并说明）。
+
+任务 2：写 r4g_proofs.md（可读证明）
+- 定义：sampling plan（子集上的概率分布）、加权块抽样、固定样本量 k、包含概率、HT 总量、标准化；明确加权计划是 Chen 原文定义下的合法计划，并注明"若把 design 狭义化为均匀 BIBD 则不适用"。
+- 定理 R4：每个偶数 k>=6，D1（规范族）与 D2=SRSWOR(k) 在 1–4 阶包含概率一致；y=1_W；Z_k=(a-M)/sqrt(V) 收敛到 (2/3)delta_0+(1/6)delta_{-sqrt3}+(1/6)delta_{+sqrt3}，D2 收敛到 N(0,1)；每 k 同均值同方差。
+- 定理 R5：在 L(四阶⇒五阶) 成立下，1–5 阶一致，结论同上。
+- 证明按 L1..L10（或 S/C 编号映射）写全：非负性、E1/E2、四阶一致、四阶⇒五阶（引用独立证书与负对照）、极限律、SRSWOR 侧。
+- 每条标注依赖的脚本段（S1..S12 / C1..C11）；无法补全的写"缺口"。
+
+任务 3：写 r4g_report.md
+- 脚本复跑输出（70/0、15/0、35/0 或实际）、定理清单、缺口清单、复现命令；
+- 明确 `r=4/5` 已证的范围与"加权计划"口径；r>=6 未触及（5 原子在六阶失效）。
+
+任务 4：账本
+- 新增或更新 R4G 条目：C8b/C8c/C9 三个引理、R4 定理、R5 定理；状态按实际（证明完成→derived；有缺口→unproved）。
+- 证据指向 r4g_proofs.md 的引理编号与脚本段；notes 写"weighted-plan scope; r>=6 open"。
+- 用 ht_statement_ledger check 确认 ok。
+
+约束与判停：
+- 精确算术优先；极限引理要写清 eps_k、V 的渐近；不许把"k<=200 通过"写成"对所有 k"。
+- 不许在 L(四阶⇒五阶) 未被认可时把 R5 标 derived；不许写"r>=6 解决"。
+- 判停：三个引理成立（或明确条件）、r4g_proofs.md 与 r4g_report.md 写完、账本 check ok；即停，不写论文、不编译 PDF。

@@ -1,0 +1,23 @@
+这一轮做三件事：读回已有结果、把缺的证明补上、写成 LaTeX 小论文。不要重新做研究，不要重算已经过了门禁的数字。
+
+一、读回结果（先做，别凭记忆）
+- query_memory 取回本项目记录；read_runtime_file 读 workspace/problem.md、workspace/blueprint.md、memory/by_type/verified_conclusion.md、memory/by_type/failed_path.md。
+- 已知锚点（用于核对，不是让你抄）：m=4 门禁 PASS，claim_id 3f8349dc00c85673；m=6 PASS，732a18a813c7d4f4；m=8 的 KS 0.05002、峰度 2.9921；m=6「强度恰为 3」由仿射维数计数补齐（四元组 10416/624960，λ₄=15/7，加权和 4530960 = b·C(k,4)）；旧路线阻塞 rank(A)=16 < rank([A|w])=17 只否定"自由指定 w 再反解"。
+- 如果记录与上面不一致，以记录为准并在账本里注明差异。
+
+二、跑证明（核心，不许糊）
+用 $lemma-prover / $direct-proving / $proof-constructor，把下面四条写成真正的证明，逐条进 ht_statement_ledger：
+P1（derived）：对全部偶数 m ≥ 4，F₂^m 的全部仿射超平面构成 3-(2^m, 2^{m-1}, 2^{m-2}−1) 设计，且强度恰为 3。需要给出：三元组张成仿射二维子空间 ⇒ 落在 2^{m-2}−1 个超平面；四元组按仿射维数 2/3 分成平行四边形与其余 ⇒ λ₄ 两个值；两类计数与 b·C(k,4) 相等。
+P2（derived）：块总和恒等式 w_{S,ε} = (1/2)(−1)^ε f̂(S)，因此 |w| = √N/2；由此 D1 的 HT 总量是精确两点律 ±√N（各 1/2），方差 N。
+P3（cited，允许引用）：bent 二次型的 Walsh 系数 |f̂(S)| = √N（Rothaus 1976），并说明 m 偶数时 g 的构造满足前提。
+P4（cited + derived）：D2 侧 HT 总量是超几何变量的仿射函数，依有限总体 CLT 趋标准正态（Hájek 1960 / Li–Ding 2017）；自行验证 Lindeberg 条件 max|y|/√(Σy²) → 0 与 n/N = 1/2。
+规则：证不完的标 unproved，不许改写成 derived；gated 必须带 claim_id。每写完一条更新账本。
+
+三、写论文并排版
+- 读 workspace/template.tex 与 workspace/template.md，复制成 workspace/paper.tex（文件名不要带下划线）。
+- 结构：摘要（哪些是 gated、哪些仍 unproved，末句声明不宣称解决猜想）、问题、构造、命题与证明（P1–P4，正文引用 ledger id）、精确验证表（m=4/6/8，booktabs 三线表，表题在上）、局限与未证事项（逐条列 unproved 的 id）、参考文献（只列真正读过的：Chen 2026、Rothaus 1976、Hájek 1960、Li–Ding 2017 等；缺的写 TO VERIFY）。
+- 主定理的证明跑 verify_overall；每条 gated 陈述跑 ht_verify_bundle；ht_statement_ledger action=check 必须 ok:true。
+- 调 ht_compile_latex(tex="workspace/paper.tex", out="workspace/paper.pdf")，报告 ok、pages、bytes；失败按日志第一处 ! 改 .tex，不要改编译器、不要退回 markdown。
+- 禁用表述："已解决 r = 3"。只写"有限 m 已认证的候选反例"。
+
+收尾回答里给出：四条命题各自状态、账本 check 结果、claim id 列表、PDF 的 ok/pages、以及仍未闭合的清单。
