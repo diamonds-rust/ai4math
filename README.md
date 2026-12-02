@@ -294,4 +294,4 @@ moonshine-data/projects/ht_r3/
 
 >关于 $$r \ge 6$$ ：在推广轨道规范族的方法时，发现这一方法无法推广到更高的r的原因，并基于此提出了 $$(s+1)-原子族猜想$$ ，我们指出，若该猜想被证明，Chen的猜想即可被解决！详情见`Result/Phase Results/r6.pdf`.
 
->关于 $$r = 2,3,4,5以及\ge 6$$：综合所有结果，与Deepseek Harness一同重新撰写了一份完整的课程期末报告，见`Result/final_report.pdf`.
+>关于 $$r = 2,3,4,5以及\ge 6$$：综合所有结果，撰写了一份完整的课程期末报告，见`Result/final_report.pdf`，此报告为本课程项目要求提交的作业.
