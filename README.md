@@ -275,7 +275,7 @@ moonshine-data/projects/ht_r3/
 
 # PART3 迭代记录与成果
 
-本研究所接的DeepSeek的API，代码编写以及提示词优化均有借助DeepSeek Harness等，所得成果总结如下：
+本研究所接的DeepSeek的API，代码编写、skill完善、提示词优化等均有借助AI帮忙，所得成果总结如下：
 
 第一个月迭代记录与成果汇总：
 
